@@ -1,0 +1,122 @@
+[
+  {
+    "id": "2-houses",
+    "file": "assets/models/buildings/2-houses.glb",
+    "bytes": 2298336
+  },
+  {
+    "id": "airport1",
+    "file": "assets/models/buildings/airport1.glb",
+    "bytes": 1682600
+  },
+  {
+    "id": "airport2",
+    "file": "assets/models/buildings/airport2.glb",
+    "bytes": 1568764
+  },
+  {
+    "id": "airport3",
+    "file": "assets/models/buildings/airport3.glb",
+    "bytes": 1452220
+  },
+  {
+    "id": "cinema",
+    "file": "assets/models/buildings/cinema.glb",
+    "bytes": 1425424
+  },
+  {
+    "id": "firestation",
+    "file": "assets/models/buildings/firestation.glb",
+    "bytes": 1761392
+  },
+  {
+    "id": "firestation2",
+    "file": "assets/models/buildings/firestation2.glb",
+    "bytes": 1419644
+  },
+  {
+    "id": "hospital",
+    "file": "assets/models/buildings/hospital.glb",
+    "bytes": 2334244
+  },
+  {
+    "id": "hospital2",
+    "file": "assets/models/buildings/hospital2.glb",
+    "bytes": 2261508
+  },
+  {
+    "id": "house",
+    "file": "assets/models/buildings/house.glb",
+    "bytes": 1811820
+  },
+  {
+    "id": "house2",
+    "file": "assets/models/buildings/house2.glb",
+    "bytes": 1646144
+  },
+  {
+    "id": "market",
+    "file": "assets/models/buildings/market.glb",
+    "bytes": 1691276
+  },
+  {
+    "id": "park",
+    "file": "assets/models/buildings/park.glb",
+    "bytes": 1553392
+  },
+  {
+    "id": "parking",
+    "file": "assets/models/buildings/parking.glb",
+    "bytes": 1562748
+  },
+  {
+    "id": "policestation",
+    "file": "assets/models/buildings/policestation.glb",
+    "bytes": 1466136
+  },
+  {
+    "id": "shop",
+    "file": "assets/models/buildings/shop.glb",
+    "bytes": 2236060
+  },
+  {
+    "id": "shop2",
+    "file": "assets/models/buildings/shop2.glb",
+    "bytes": 1424808
+  },
+  {
+    "id": "skyscraper",
+    "file": "assets/models/buildings/skyscraper.glb",
+    "bytes": 1434180
+  },
+  {
+    "id": "skyscraper2",
+    "file": "assets/models/buildings/skyscraper2.glb",
+    "bytes": 1415340
+  },
+  {
+    "id": "trainstation",
+    "file": "assets/models/buildings/trainstation.glb",
+    "bytes": 1431284
+  },
+  {
+    "id": "trainstation-large",
+    "file": "assets/models/buildings/trainstation-large.glb",
+    "bytes": 1305132
+  },
+  {
+    "id": "villa",
+    "file": "assets/models/buildings/villa.glb",
+    "bytes": 2250024
+  },
+  {
+    "id": "villa-with-pool2",
+    "file": "assets/models/buildings/villa-with-pool2.glb",
+    "bytes": 2382132
+  },
+  {
+    "id": "villa2",
+    "file": "assets/models/buildings/villa2.glb",
+    "bytes": 1895612
+  }
+]

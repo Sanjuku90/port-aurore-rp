@@ -12,7 +12,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = process.env.DATA_DIR || path.join(os.homedir(), '.port-aurore-data');
 const dbFile = path.join(dataDir, 'accounts.json');
 const saveDir = path.join(dataDir, 'saves');
-const PORT = Number(process.env.PORT || 8080);
+const PORT = Number(process.env.PORT || 3000);
 const PROD = process.env.NODE_ENV === 'production';
 const PUBLIC_URL = String(process.env.PUBLIC_URL || '').replace(/\/+$/, '');
 const MAIL = { resend: process.env.RESEND_API_KEY || '', brevo: process.env.BREVO_API_KEY || '', from: process.env.MAIL_FROM || '' };
@@ -39,10 +39,10 @@ prune(); persist(); setInterval(() => { prune(); persist(); }, 36e5).unref();
 
 const sha = v => crypto.createHash('sha256').update(v).digest('hex');
 const secureReq = req => req.headers['x-forwarded-proto'] === 'https' || PROD;
-const HEADERS = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'SAMEORIGIN', 'Permissions-Policy': 'camera=(), geolocation=()' };
+const HEADERS = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Permissions-Policy': 'camera=(), geolocation=()' };
 function json(res, status, value, headers = {}) { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...HEADERS, ...headers }); res.end(JSON.stringify(value)); }
 const fail = (status, message) => Object.assign(new Error(message), { status });
-const cookieLine = (req, value, maxAge) => `${COOKIE}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${secureReq(req) ? '; Secure' : ''}`;
+const cookieLine = (req, value, maxAge) => { const sec = secureReq(req); return `${COOKIE}=${value}; Path=/; HttpOnly; SameSite=${sec ? 'None' : 'Lax'}; Max-Age=${maxAge}${sec ? '; Secure' : ''}`; };
 function cookies(req) { const out = {}; String(req.headers.cookie || '').split(';').forEach(p => { const i = p.indexOf('='); if (i > 0) out[p.slice(0, i).trim()] = decodeURIComponent(p.slice(i + 1).trim()); }); return out; }
 function sessionFor(req) {
   const token = cookies(req)[COOKIE]; if (!token) return null;
@@ -59,7 +59,11 @@ function createSession(user, req, res) {
 }
 function sameOrigin(req) {
   const o = req.headers.origin; if (!o) return true;
-  try { const h = new URL(o).host; return h === req.headers.host || (PUBLIC_URL && h === new URL(PUBLIC_URL).host); } catch { return false; }
+  try {
+    const h = new URL(o).host;
+    const fwd = String(req.headers['x-forwarded-host'] || '').split(',')[0].trim();
+    return h === req.headers.host || (fwd && h === fwd) || (PUBLIC_URL && h === new URL(PUBLIC_URL).host);
+  } catch { return false; }
 }
 const buckets = new Map();
 function limited(key, max, windowMs) { const now = Date.now(); let b = buckets.get(key); if (!b || b.until < now) b = { n: 0, until: now + windowMs }; b.n++; buckets.set(key, b); return b.n > max; }
@@ -229,7 +233,7 @@ const routes = {
   }
 };
 const PUBLIC = [/^\/index\.html$/, /^\/admin\/index\.html$/, /^\/css\/[\w.-]+\.css$/, /^\/js\/[\w./-]+\.js$/, /^\/assets\/[\w./-]+$/];
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
 function staticFile(urlPath) {
   let p; try { p = decodeURIComponent(urlPath); } catch { return null; }
   if (p === '/' ) p = '/index.html'; if (p === '/admin' || p === '/admin/') p = '/admin/index.html';

@@ -1,0 +1,830 @@
+[
+  {
+    "id": "alfa-romeo-4c",
+    "brand": "Alfa Romeo",
+    "model": "4C",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "sports",
+    "file": "assets/models/cars/alfa-romeo-4c.glb",
+    "bytes": 1392352,
+    "paint": [
+      "CAR_BODY_PAINT"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Mona x Supercars",
+      "authorUrl": "https://sketchfab.com/Car2022",
+      "license": "CC Attribution",
+      "sourceName": "Alfa Romeo 4C",
+      "sourceUrl": "https://sketchfab.com/3d-models/93da1386a94744c5bd8a676a09f9d4e9"
+    }
+  },
+  {
+    "id": "aston-martin-db11",
+    "brand": "Aston Martin",
+    "model": "DB11",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "sports",
+    "file": "assets/models/cars/aston-martin-db11.glb",
+    "bytes": 1108192,
+    "paint": [
+      "amdb11_grey"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Black Snow",
+      "authorUrl": "https://sketchfab.com/BlackSnow02",
+      "license": "CC Attribution",
+      "sourceName": "Aston Martin db11",
+      "sourceUrl": "https://sketchfab.com/3d-models/0ce56f01b1ff40b3a4e36bc56873dbc7"
+    }
+  },
+  {
+    "id": "aston-martin-vantage",
+    "brand": "Aston Martin",
+    "model": "Vantage",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "sports",
+    "file": "assets/models/cars/aston-martin-vantage.glb",
+    "bytes": 1810456,
+    "paint": [
+      "Coloured"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "vecarz",
+      "authorUrl": "https://sketchfab.com/heynic",
+      "license": "CC Attribution",
+      "sourceName": "Aston Martin Vantage Roadster | www.vecarz.com",
+      "sourceUrl": "https://sketchfab.com/3d-models/dbdd5aadc1d64df289f65fc0f6da3c07"
+    }
+  },
+  {
+    "id": "audi-a1",
+    "brand": "Audi",
+    "model": "A1",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "hatchback",
+    "file": "assets/models/cars/audi-a1.glb",
+    "bytes": 1139732,
+    "paint": [
+      "body1"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Mona x Supercars",
+      "authorUrl": "https://sketchfab.com/Car2022",
+      "license": "CC Attribution",
+      "sourceName": "Audi A1 Clubsport Quattro",
+      "sourceUrl": "https://sketchfab.com/3d-models/3f582a018306464ea501aaaec29efd2c"
+    }
+  },
+  {
+    "id": "audi-a3",
+    "brand": "Audi",
+    "model": "A3",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "sedan",
+    "file": "assets/models/cars/audi-a3.glb",
+    "bytes": 910804,
+    "paint": [
+      "Material__392"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Mona x Supercars",
+      "authorUrl": "https://sketchfab.com/Car2022",
+      "license": "CC Attribution",
+      "sourceName": "Audi A3 3.2 DSG Quattro (Type 8P)",
+      "sourceUrl": "https://sketchfab.com/3d-models/070e6a27527a433baae83f55a40df536"
+    }
+  },
+  {
+    "id": "audi-a5",
+    "brand": "Audi",
+    "model": "A5",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "coupe",
+    "file": "assets/models/cars/audi-a5.glb",
+    "bytes": 1674824,
+    "paint": [
+      "Vehicle_Exterior_mm_ext"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "VuckyZ",
+      "authorUrl": "https://sketchfab.com/VuckyZ123",
+      "license": "CC Attribution",
+      "sourceName": "[Real Racing 3] 2012 Audi A5 DTM",
+      "sourceUrl": "https://sketchfab.com/3d-models/91f859b3f3f145dc8b268378fee37c7f"
+    }
+  },
+  {
+    "id": "audi-q3",
+    "brand": "Audi",
+    "model": "Q3",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "suv",
+    "file": "assets/models/cars/audi-q3.glb",
+    "bytes": 822332,
+    "paint": [
+      "Carpaint_Pearl_Orange"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "3DCars4U",
+      "authorUrl": "https://sketchfab.com/3dcarsforyou",
+      "license": "CC Attribution",
+      "sourceName": "AUDI Q3 SPORTBACK",
+      "sourceUrl": "https://sketchfab.com/3d-models/a0159b9bee094c2d8f9b9d5694c94f45"
+    }
+  },
+  {
+    "id": "audi-q7",
+    "brand": "Audi",
+    "model": "Q7",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "suv",
+    "file": "assets/models/cars/audi-q7.glb",
+    "bytes": 1315740,
+    "paint": [
+      "varnish"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "razor24",
+      "authorUrl": "https://sketchfab.com/razor24",
+      "license": "CC Attribution",
+      "sourceName": "2015 Audi Q7",
+      "sourceUrl": "https://sketchfab.com/3d-models/65917c52e0b24f1289126128600ed7aa"
+    }
+  },
+  {
+    "id": "audi-rs3",
+    "brand": "Audi",
+    "model": "RS3",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "sports",
+    "file": "assets/models/cars/audi-rs3.glb",
+    "bytes": 950936,
+    "paint": [
+      "Vehicle_Exterior_mm_ext"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "VuckyZ",
+      "authorUrl": "https://sketchfab.com/VuckyZ123",
+      "license": "CC Attribution",
+      "sourceName": "[Real Racing 3] 2021 Audi RS3 Sportback",
+      "sourceUrl": "https://sketchfab.com/3d-models/19c892aa76a7435a994b001d726ffdcf"
+    }
+  },
+  {
+    "id": "audi-tt",
+    "brand": "Audi",
+    "model": "TT",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "sports",
+    "file": "assets/models/cars/audi-tt.glb",
+    "bytes": 1123224,
+    "paint": [
+      "metal"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "razor24",
+      "authorUrl": "https://sketchfab.com/razor24",
+      "license": "CC Attribution",
+      "sourceName": "2015 Audi TT Convertible",
+      "sourceUrl": "https://sketchfab.com/3d-models/80cc29628e1b407d8e14d5ae0710f6fe"
+    }
+  },
+  {
+    "id": "bmw-320i",
+    "brand": "BMW",
+    "model": "320i",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "sedan",
+    "file": "assets/models/cars/bmw-320i.glb",
+    "bytes": 1300148,
+    "paint": [
+      "material_0"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "rifdanzz",
+      "authorUrl": "https://sketchfab.com/rifdanzz",
+      "license": "CC Attribution",
+      "sourceName": "BMW 320i E90 Low Polly",
+      "sourceUrl": "https://sketchfab.com/3d-models/28f0bc2f0083417a8e521150529034d6"
+    }
+  },
+  {
+    "id": "bmw-e34",
+    "brand": "BMW",
+    "model": "E34",
+    "years": [
+      1988,
+      1996
+    ],
+    "category": "sedan",
+    "file": "assets/models/cars/bmw-e34.glb",
+    "bytes": 1606776,
+    "paint": [
+      "body_paint"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Myedsu",
+      "authorUrl": "https://sketchfab.com/myedsu",
+      "license": "CC Attribution",
+      "sourceName": "BMW E34 [stance style]",
+      "sourceUrl": "https://sketchfab.com/3d-models/ffe1a3a1bcb34e0bb80f1aa41c9edb46"
+    }
+  },
+  {
+    "id": "bmw-serie-1",
+    "brand": "BMW",
+    "model": "Serie 1",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "hatchback",
+    "file": "assets/models/cars/bmw-serie-1.glb",
+    "bytes": 451920,
+    "paint": [
+      "wire_170177195"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "3DDomino",
+      "authorUrl": "https://sketchfab.com/3DDomino",
+      "license": "CC Attribution",
+      "sourceName": "BMW Serie 1",
+      "sourceUrl": "https://sketchfab.com/3d-models/fddf543ea68245309379bf7336aaa7a3"
+    }
+  },
+  {
+    "id": "bmw-serie-7",
+    "brand": "BMW",
+    "model": "Serie 7",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "sedan",
+    "file": "assets/models/cars/bmw-serie-7.glb",
+    "bytes": 718108,
+    "paint": [
+      "07_-_Default"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "AFDesign",
+      "authorUrl": "https://sketchfab.com/afdesign",
+      "license": "CC Attribution",
+      "sourceName": "Protótipo Autodesk 2014 BMW Serie 7.",
+      "sourceUrl": "https://sketchfab.com/3d-models/b089ed83b2974a81a00b5ac6330c07d0"
+    }
+  },
+  {
+    "id": "bmw-x1",
+    "brand": "BMW",
+    "model": "X1",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "suv",
+    "file": "assets/models/cars/bmw-x1.glb",
+    "bytes": 1156276,
+    "paint": [
+      "Material_1"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Merc_TV",
+      "authorUrl": "https://sketchfab.com/szymonpasterczyk",
+      "license": "CC Attribution",
+      "sourceName": "BMW X1 2013",
+      "sourceUrl": "https://sketchfab.com/3d-models/302b32456b054dbdb5b72a08aca2bb80"
+    }
+  },
+  {
+    "id": "bmw-x6",
+    "brand": "BMW",
+    "model": "X6",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "suv",
+    "file": "assets/models/cars/bmw-x6.glb",
+    "bytes": 366008,
+    "paint": [
+      "Material.001"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "SharkyStudios",
+      "authorUrl": "https://sketchfab.com/sharkycat109",
+      "license": "CC Attribution",
+      "sourceName": "Low Poly BMW X6M Competition",
+      "sourceUrl": "https://sketchfab.com/3d-models/dbc45a151624413aac9a378b570ddd02"
+    }
+  },
+  {
+    "id": "bmw-x7",
+    "brand": "BMW",
+    "model": "X7",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "suv",
+    "file": "assets/models/cars/bmw-x7.glb",
+    "bytes": 819008,
+    "paint": [
+      "Scene_-_Root"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Nazh Design ✔",
+      "authorUrl": "https://sketchfab.com/NazhDesign",
+      "license": "CC Attribution",
+      "sourceName": "2022 BMW X7 M60i LCI",
+      "sourceUrl": "https://sketchfab.com/3d-models/05fe5fcdec714aa7b23b226c0aec51ad"
+    }
+  },
+  {
+    "id": "bmw-z4",
+    "brand": "BMW",
+    "model": "Z4",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "sports",
+    "file": "assets/models/cars/bmw-z4.glb",
+    "bytes": 1407100,
+    "paint": [
+      "Body1Mtl"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Mona x Supercars",
+      "authorUrl": "https://sketchfab.com/Car2022",
+      "license": "CC Attribution",
+      "sourceName": "BMW Z4 GT3",
+      "sourceUrl": "https://sketchfab.com/3d-models/600ecd7a8ed54f7c89cbd3f0af90d200"
+    }
+  },
+  {
+    "id": "byd-dolphin",
+    "brand": "BYD",
+    "model": "Dolphin",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "hatchback",
+    "file": "assets/models/cars/byd-dolphin.glb",
+    "bytes": 1019928,
+    "paint": [
+      "Scene_-_Root"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Nazh Design ✔",
+      "authorUrl": "https://sketchfab.com/NazhDesign",
+      "license": "CC Attribution",
+      "sourceName": "2024 BYD Dolphin Premium Long Range",
+      "sourceUrl": "https://sketchfab.com/3d-models/8d30880667524cf3abb9e3e66c5299b5"
+    }
+  },
+  {
+    "id": "byd-seal",
+    "brand": "BYD",
+    "model": "Seal",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "sedan",
+    "file": "assets/models/cars/byd-seal.glb",
+    "bytes": 1056168,
+    "paint": [
+      "Scene_-_Root"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Nazh Design ✔",
+      "authorUrl": "https://sketchfab.com/NazhDesign",
+      "license": "CC Attribution",
+      "sourceName": "2024 BYD Seal Performance AWD",
+      "sourceUrl": "https://sketchfab.com/3d-models/96ec5c34852f4c3090a755d4445f5e98"
+    }
+  },
+  {
+    "id": "chevrolet-camaro",
+    "brand": "Chevrolet",
+    "model": "Camaro",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "coupe",
+    "file": "assets/models/cars/chevrolet-camaro.glb",
+    "bytes": 2199028,
+    "paint": [
+      "Meshpart1Mtl"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "DisneyCars",
+      "authorUrl": "https://sketchfab.com/supercarmodels",
+      "license": "CC Attribution",
+      "sourceName": "1970 Chevrolet Camaro",
+      "sourceUrl": "https://sketchfab.com/3d-models/789b0af67d994306b967facf75ab2e01"
+    }
+  },
+  {
+    "id": "chevrolet-corvette",
+    "brand": "Chevrolet",
+    "model": "Corvette",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "sports",
+    "file": "assets/models/cars/chevrolet-corvette.glb",
+    "bytes": 1256440,
+    "paint": [
+      "nodamage"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "sharingan",
+      "authorUrl": "https://sketchfab.com/luci-fan",
+      "license": "CC Attribution",
+      "sourceName": "Lucifer's Corvette - 1960 Chevrolet Corvette C1",
+      "sourceUrl": "https://sketchfab.com/3d-models/507ee2e6d6a34a3db7bf8373c70fecff"
+    }
+  },
+  {
+    "id": "chevrolet-equinox",
+    "brand": "Chevrolet",
+    "model": "Equinox",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "suv",
+    "file": "assets/models/cars/chevrolet-equinox.glb",
+    "bytes": 658184,
+    "paint": [
+      "Material"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Q.SARDOR",
+      "authorUrl": "https://sketchfab.com/qsardor57913",
+      "license": "CC Attribution",
+      "sourceName": "Chevrolet Equinox 2020 Low-poly",
+      "sourceUrl": "https://sketchfab.com/3d-models/ce15ce4fb4e8492fba41e148c9c1ddce"
+    }
+  },
+  {
+    "id": "chevrolet-silverado",
+    "brand": "Chevrolet",
+    "model": "Silverado",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "pickup",
+    "file": "assets/models/cars/chevrolet-silverado.glb",
+    "bytes": 1516952,
+    "paint": [
+      "M_Body_paint.002"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Ddiaz Design",
+      "authorUrl": "https://sketchfab.com/ddiaz-design",
+      "license": "CC Attribution",
+      "sourceName": "2024 Chevrolet Silverado EV RST",
+      "sourceUrl": "https://sketchfab.com/3d-models/73a1f1a86dc54b97b1f658daf070460c"
+    }
+  },
+  {
+    "id": "dodge-challenger",
+    "brand": "Dodge",
+    "model": "Challenger",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "coupe",
+    "file": "assets/models/cars/dodge-challenger.glb",
+    "bytes": 1632772,
+    "paint": [
+      "visse.001"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "SDC PERFORMANCE™️",
+      "authorUrl": "https://sketchfab.com/Lambo_SC04",
+      "license": "CC Attribution",
+      "sourceName": "( FREE ) Dodge Challenger SRT",
+      "sourceUrl": "https://sketchfab.com/3d-models/38a1fd572beb433fa2d26d8c1070c8fa"
+    }
+  },
+  {
+    "id": "dodge-charger-police",
+    "brand": "Dodge",
+    "model": "Charger Police",
+    "years": [
+      0,
+      0
+    ],
+    "category": "coupe",
+    "file": "assets/models/cars/dodge-charger-police.glb",
+    "bytes": 504292,
+    "paint": [
+      "Body"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "David_Holiday",
+      "authorUrl": "https://sketchfab.com/David_Holiday",
+      "license": "CC Attribution",
+      "sourceName": "Dodge Charger Police NYPD",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-578e2bfb9c8f415d932527a938e2fc64"
+    }
+  },
+  {
+    "id": "dodge-ram",
+    "brand": "Dodge",
+    "model": "RAM",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "pickup",
+    "file": "assets/models/cars/dodge-ram.glb",
+    "bytes": 1297252,
+    "paint": [
+      "1___Default"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "David_Holiday",
+      "authorUrl": "https://sketchfab.com/David_Holiday",
+      "license": "CC Attribution",
+      "sourceName": "Dodge Ram 3500",
+      "sourceUrl": "https://sketchfab.com/3d-models/6cd63c21d1bc46dc84ab09bb67483b8e"
+    }
+  },
+  {
+    "id": "dodge-viper",
+    "brand": "Dodge",
+    "model": "Viper",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "sports",
+    "file": "assets/models/cars/dodge-viper.glb",
+    "bytes": 923676,
+    "paint": [
+      "RRViper_turbo_black"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Black Snow",
+      "authorUrl": "https://sketchfab.com/BlackSnow02",
+      "license": "CC Attribution",
+      "sourceName": "Dodge Viper SRT [Free]",
+      "sourceUrl": "https://sketchfab.com/3d-models/b4234b7970fa464faaecaf637acb0912"
+    }
+  },
+  {
+    "id": "ford-f-250",
+    "brand": "Ford",
+    "model": "F-250",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "pickup",
+    "file": "assets/models/cars/ford-f-250.glb",
+    "bytes": 1284644,
+    "paint": [
+      ".006__0"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Res1n",
+      "authorUrl": "https://sketchfab.com/Res1n",
+      "license": "CC Attribution",
+      "sourceName": "Ford f-250",
+      "sourceUrl": "https://sketchfab.com/3d-models/870e97c1d9804427a6dbb1101260d1ae"
+    }
+  },
+  {
+    "id": "mercedes-benz-sprinter",
+    "brand": "Mercedes-Benz",
+    "model": "Sprinter",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "minivan",
+    "file": "assets/models/cars/mercedes-benz-sprinter.glb",
+    "bytes": 2025372,
+    "paint": [
+      "Color_A10"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Savelliy 07",
+      "authorUrl": "https://sketchfab.com/savelliy07",
+      "license": "CC Attribution",
+      "sourceName": "Mercedes-Benz Sprinter",
+      "sourceUrl": "https://sketchfab.com/3d-models/152f62800be34652af0545487129ca2e"
+    }
+  },
+  {
+    "id": "mitsubishi-l200",
+    "brand": "Mitsubishi",
+    "model": "L200",
+    "years": [
+      1998,
+      2024
+    ],
+    "category": "pickup",
+    "file": "assets/models/cars/mitsubishi-l200.glb",
+    "bytes": 1451480,
+    "paint": [
+      "Body"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "David_Holiday",
+      "authorUrl": "https://sketchfab.com/David_Holiday",
+      "license": "CC Attribution",
+      "sourceName": "Mitsubishi L200",
+      "sourceUrl": "https://sketchfab.com/3d-models/372e50454f3246239a5a1551f839f862"
+    }
+  },
+  {
+    "id": "nissan-frontier",
+    "brand": "Nissan",
+    "model": "Frontier",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "pickup",
+    "file": "assets/models/cars/nissan-frontier.glb",
+    "bytes": 623496,
+    "paint": [
+      "Navara"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "David_Holiday",
+      "authorUrl": "https://sketchfab.com/David_Holiday",
+      "license": "CC Attribution",
+      "sourceName": "Nissan Frontier/Navara",
+      "sourceUrl": "https://sketchfab.com/3d-models/144b72c190b54463a29e0fe0075824fa"
+    }
+  },
+  {
+    "id": "tesla-cybertruck",
+    "brand": "Tesla",
+    "model": "Cybertruck",
+    "years": [
+      2024,
+      2024
+    ],
+    "category": "pickup",
+    "file": "assets/models/cars/tesla-cybertruck.glb",
+    "bytes": 1415604,
+    "paint": [
+      "body"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "hashikemu",
+      "authorUrl": "https://sketchfab.com/hashikemu",
+      "license": "CC Attribution",
+      "sourceName": "Tesla Cybertruck",
+      "sourceUrl": "https://sketchfab.com/3d-models/657e71b3e2ad468196668e9c9df708fb"
+    }
+  },
+  {
+    "id": "volvo-v60",
+    "brand": "Volvo",
+    "model": "V60",
+    "years": [
+      2000,
+      2024
+    ],
+    "category": "wagon",
+    "file": "assets/models/cars/volvo-v60.glb",
+    "bytes": 918168,
+    "paint": [
+      "body_paint"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Myedsu",
+      "authorUrl": "https://sketchfab.com/myedsu",
+      "license": "CC Attribution",
+      "sourceName": "Volvo V60 Polestar (2013)",
+      "sourceUrl": "https://sketchfab.com/3d-models/504ce39150fe49c7979f702d5f0f8580"
+    }
+  },
+  {
+    "id": "vw-kombi",
+    "brand": "Volkswagen",
+    "model": "Kombi",
+    "years": [
+      1957,
+      2013
+    ],
+    "category": "van",
+    "file": "assets/models/cars/vw-kombi.glb",
+    "bytes": 485396,
+    "paint": [
+      "kombi02blinn1SG1"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Scuderia Morello",
+      "authorUrl": "https://sketchfab.com/scudmorello",
+      "license": "CC Attribution",
+      "sourceName": "VW Kombi 1969 LowPoly",
+      "sourceUrl": "https://sketchfab.com/3d-models/f6a7b54ec6d24d8e95992f68be6c930c"
+    }
+  },
+  {
+    "id": "vw-transporter",
+    "brand": "Volkswagen",
+    "model": "Transporter T1",
+    "years": [
+      1950,
+      1967
+    ],
+    "category": "van",
+    "file": "assets/models/cars/vw-transporter.glb",
+    "bytes": 956552,
+    "paint": [
+      "Blue_Car_Paint"
+    ],
+    "source": "carros",
+    "credit": {
+      "author": "Render at Night",
+      "authorUrl": "https://sketchfab.com/Render_at_Night",
+      "license": "CC Attribution",
+      "sourceName": "Volkswagen Transporter T1 - Panel Van",
+      "sourceUrl": "https://sketchfab.com/3d-models/882d41cabe7644a6b53d6760282bf2eb"
+    }
+  }
+]

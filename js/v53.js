@@ -48,8 +48,28 @@ function deco(c){
     A(.42,.4,.8,0,.85,.1,mt(0x20262e,.5,.4));A(.02,.04,1.4,-.3,.95,0,bl);A(.02,.04,1.4,.3,.95,0,bl);A(.4,.03,.03,0,1.5,1.05,bl);}
 }
 
-/* ---------------- 2b. Voitures 3D détaillées (modèles GLB : Golf, NSX, M4 GT3) ---------------- */
-const GLB_CARS={golf76:1,nsx19:1,m4gt3:1},glbOf=new WeakMap();
+/* ---------------- 2b. Voitures 3D détaillées (45 modèles GLB via js/glb53.js) ---------------- */
+(function registerGlbCars(){
+  const AM=window.AM,G=window.GLB53;if(!AM||!AM.MODELS||!G||!Array.isArray(G.CAR_PACK))return;
+  const CAT_MAP={
+    sports:{t:'am_coupe',line:'exclusive',g:'Sportive · modèle 3D',seats:2,p:14500,vmax:290,acc:3.6,ch:420,tr:'Propulsion',cof:180,en:'Essence · modèle 3D réel',top:44,col:[4,0,1,3,5]},
+    coupe:{t:'am_coupe',line:'prestige',g:'Coupé · modèle 3D',seats:4,p:9500,vmax:250,acc:4.8,ch:310,tr:'Propulsion',cof:310,en:'Essence · modèle 3D réel',top:38,col:[0,4,1,2,3]},
+    sedan:{t:'am_prestige',line:'prestige',g:'Berline · modèle 3D',seats:5,p:6800,vmax:230,acc:6.1,ch:245,tr:'Propulsion',cof:480,en:'Essence / hybride · modèle 3D réel',top:34,col:[2,0,1,3,9]},
+    hatchback:{t:'am_lumi',line:'prestige',g:'Compacte · modèle 3D',seats:4,p:3900,vmax:195,acc:8.0,ch:150,tr:'Traction',cof:350,en:'Compacte · modèle 3D réel',top:30,col:[1,4,5,2,0]},
+    suv:{t:'am_titan',line:'prestige',g:'SUV · modèle 3D',seats:5,p:8900,vmax:215,acc:6.5,ch:340,tr:'Intégrale',cof:590,en:'Essence / hybride · modèle 3D réel',top:33,col:[0,1,2,3,6]},
+    wagon:{t:'am_lagune',line:'prestige',g:'Break · modèle 3D',seats:5,p:6400,vmax:210,acc:7.1,ch:215,tr:'Traction',cof:560,en:'Hybride · modèle 3D réel',top:31,col:[2,3,0,1,9]},
+    minivan:{t:'am_atlas',line:'prestige',g:'Utilitaire · modèle 3D',seats:7,p:5600,vmax:165,acc:10.5,ch:170,tr:'Propulsion',cof:1200,en:'Diesel · modèle 3D réel',top:27,col:[1,2,0,3]},
+    van:{t:'am_atlas',line:'occasion',g:'Fourgon classique · modèle 3D',seats:6,p:4400,vmax:135,acc:13.0,ch:110,tr:'Propulsion',cof:900,en:'Essence · modèle 3D réel',top:24,col:[3,1,4,7]},
+    pickup:{t:'am_atlas',line:'prestige',g:'Pick-up 4x4 · modèle 3D',seats:5,p:7900,vmax:185,acc:7.6,ch:360,tr:'Intégrale 4x4',cof:1100,en:'V8 / électrique · modèle 3D réel',top:30,col:[0,2,1,4,9]}
+  };
+  G.CAR_PACK.forEach(c=>{
+    if(AM.byId&&AM.byId[c.id])return;
+    const b=CAT_MAP[c.cat]||CAT_MAP.sedan;
+    const rec={id:c.id,t:b.t,n:c.n,line:b.line,g:b.g,seats:b.seats,p:c.price||b.p,vmax:c.vmax||b.vmax,acc:c.acc||b.acc,ch:c.ch||b.ch,tr:b.tr,cof:b.cof,en:b.en,top:b.top,col:b.col,glb:1,desc:c.n+' — modèle 3D réaliste (.glb) chargé à la demande avec peinture personnalisable.'};
+    AM.MODELS.push(rec);if(AM.byId)AM.byId[c.id]=rec;
+  });
+})();
+const isGlbCar=id=>!!(window.GLB53&&GLB53.MODELS&&GLB53.MODELS[id]),glbOf=new WeakMap();
 function modelOf(c){const AM=window.AM;if(!AM||!AM.ST)return null;let m=null,r=null;
   if(c.am){r=AM.ST.cars.find(q=>q.id===c.am);m=r&&AM.byId[r.m];}
   if(!m&&AM.testDrive&&AM.testDrive.c===c)m=AM.testDrive.m;return m?{m,r}:null;}
@@ -57,7 +77,7 @@ function glbColor(c,o){const AM=window.AM,r=o.r;   /* peinture choisie : atelier
   if(r&&r.mods&&r.mods.color!=null)return r.mods.color;if(r&&r.color!=null)return r.color;
   if(V.testCol!=null&&AM.testDrive&&AM.testDrive.c===c)return V.testCol;return AM.COLS[o.m.col[0]][0];}
 function glbCar(c){
-  if(!c||!c.mesh||c.mesh.userData.glb53||!window.GLB53)return;const o=modelOf(c);if(!o||!GLB_CARS[o.m.id])return;c.mesh.userData.glb53=1;
+  if(!c||!c.mesh||c.mesh.userData.glb53||!window.GLB53)return;const o=modelOf(c);if(!o||!isGlbCar(o.m.id))return;c.mesh.userData.glb53=1;
   GLB53.make(o.m.id,glbColor(c,o)).then(g=>{c.mesh.children.slice().forEach(ch=>{ch.visible=false;});c.mesh.add(g);glbOf.set(c.mesh,g);c.mesh.userData.wheels=g.userData.wheels;c.mesh.userData.steer=[];})
     .catch(e=>{c.mesh.userData.glb53=0;console.warn('v53 glb',e);});
 }
@@ -71,6 +91,362 @@ const _en=enterCar;enterCar=function(c){
   if(isMoto(c)&&player.mesh)player.mesh.visible=true;   /* correctif : le pilote reste visible sur la moto */
 };
 try{const AM=window.AM;if(AM&&AM.spawnRec){const _sr=AM.spawnRec;AM.spawnRec=function(){const c=_sr.apply(this,arguments);try{deco(c);glbCar(c);}catch(e){}return c;};}}catch(e){}
+
+/* ---------------- 2c. Personnages 3D réalistes (8 modèles riggés GLB + animations Idle/Walk/Run) ---------------- */
+const CHAR_LIST=['casual-man','casual-woman','business-man','business-woman','construction-worker','doctor','runner-woman','soldier'];
+let charSeq=0;
+function pickCharId(opt){
+  if(opt&&opt.model3d&&window.GLB53&&GLB53.CHARACTERS[opt.model3d])return opt.model3d;
+  if(opt&&opt.role){const r=String(opt.role).toLowerCase();
+    if(/doc|med|infirm/.test(r))return 'doctor';
+    if(/ouvr|arch|ing|const|build/.test(r))return 'construction-worker';
+    if(/polic|sold|guard|sec/.test(r))return 'soldier';
+    if(/biz|affair|banq|pres|dir|boss/.test(r))return (charSeq++%2)?'business-woman':'business-man';
+    if(/sport|run|coach/.test(r))return 'runner-woman';}
+  if(opt&&opt.bottom==='jupe')return (charSeq++%2)?'casual-woman':'business-woman';
+  if(opt&&opt.top==='veste')return (charSeq++%2)?'business-man':'business-woman';
+  return CHAR_LIST[(charSeq++)%CHAR_LIST.length];
+}
+let makingPlayer53=false;
+function attachRig(g,charId){
+  if(!g||!window.GLB53||!GLB53.loadRiggedCharacter)return;
+  if(g.userData.rigReq53===charId)return;
+  g.userData.rigReq53=charId;
+  const gen=(g.userData.rigGen53=(g.userData.rigGen53||0)+1);
+  GLB53.loadRiggedCharacter(charId,1.8).then(res=>{
+    if(g.userData.rigGen53!==gen)return; /* une autre demande plus récente a pris le relais */
+    /* retirer un ancien rig53 éventuel et masquer l'ancienne silhouette procédurale */
+    g.children.slice().forEach(ch=>{
+      if(ch.name==='rig53'){g.remove(ch);}
+      else if(ch.name!=='say53'&&!ch.isSprite){ch.visible=false;}
+    });
+    res.root.name='rig53';
+    g.add(res.root);
+    const mixer=new THREE.AnimationMixer(res.root);
+    const acts={};
+    res.clips.forEach(cl=>{const nm=cl.name.toLowerCase();acts[nm]=mixer.clipAction(cl);});
+    const idle=acts.idle||Object.values(acts)[0];
+    if(idle){idle.play();g.userData.rigCur53='idle';}
+    g.userData.rigActs53=acts;
+    g.userData.mixer53=mixer;
+    g.userData.rigTime53=performance.now();
+  }).catch(e=>{if(g.userData.rigGen53===gen)g.userData.rigReq53=null;console.warn('v53 char',charId,e);});
+}
+const _mp53=typeof makePerson==='function'?makePerson:null;
+if(_mp53){
+  makePerson=function(shirt,pants,skin,hair,opt){
+    const g=_mp53(shirt,pants,skin,hair,opt);
+    if(!makingPlayer53)attachRig(g,pickCharId(opt));
+    return g;
+  };
+}
+const _mpm53=typeof makePlayerMesh==='function'?makePlayerMesh:null;
+if(_mpm53){
+  makePlayerMesh=function(){
+    const id=(typeof look!=='undefined'&&look.model3d&&window.GLB53&&GLB53.CHARACTERS[look.model3d])?look.model3d:'casual-man';
+    if(typeof look!=='undefined'&&!look.model3d)look.model3d=id;
+    makingPlayer53=true;
+    let g;try{g=_mpm53();}finally{makingPlayer53=false;}
+    attachRig(g,id);
+    return g;
+  };
+}
+const _ap53=typeof animPerson==='function'?animPerson:null;
+if(_ap53){
+  animPerson=function(g,phase,amp,run){
+    if(!g||!g.userData)return;
+    if(!g.userData.rigReq53&&g.userData.legL){
+      const isMe=typeof player!=='undefined'&&player.mesh===g;
+      const cid=isMe&&typeof look!=='undefined'&&look.model3d?look.model3d:pickCharId(null);
+      attachRig(g,cid);
+    }
+    const mixer=g.userData.mixer53;
+    if(mixer){
+      const now=performance.now(),dt=Math.min(0.05,Math.max(0.001,(now-(g.userData.rigTime53||now))*0.001));
+      g.userData.rigTime53=now;
+      const acts=g.userData.rigActs53||{};
+      const want=run&&acts.run?'run':(amp>0.08&&acts.walk?'walk':'idle');
+      if(g.userData.rigCur53!==want&&acts[want]){
+        const prev=acts[g.userData.rigCur53],next=acts[want];
+        next.reset().setEffectiveTimeScale(want==='run'?1.2:want==='walk'?Math.max(0.75,Math.min(1.35,amp*1.8)):1).fadeIn(0.18).play();
+        if(prev&&prev!==next)prev.fadeOut(0.18);
+        g.userData.rigCur53=want;
+      }
+      mixer.update(dt);
+      return;
+    }
+    _ap53(g,phase,amp,run);
+  };
+}
+
+/* ---------------- 2d. Avions et hélicoptères 3D réels (8 modèles GLB) ---------------- */
+const AIR_LIST=['a320','a350','a380','b737','b787','evtol','helicopter','drone'];
+let airSeq=0;
+function pickAirId(o){
+  if(o&&o.model&&window.GLB53&&GLB53.AIRCRAFT[o.model])return o.model;
+  const lv=String((o&&o.livery)||'').toLowerCase();
+  if(/heli/.test(lv))return 'helicopter';
+  if(/drone/.test(lv))return 'drone';
+  if(/evtol|taxi/.test(lv))return 'evtol';
+  if(/solenne|cargo/.test(lv))return 'a350';
+  if(/aurore/.test(lv))return ['a320','b787','a380','b737'][(airSeq++)%4];
+  return AIR_LIST[(airSeq++)%5];
+}
+function attachAirGlb(g,id){
+  if(!g||g.userData.airGlb53||!window.GLB53||!GLB53.loadAircraft)return;
+  g.userData.airGlb53=id;
+  const len=id==='drone'?6:id==='evtol'?12:id==='helicopter'?14:id==='a380'?62:id==='b787'||id==='a350'?50:42;
+  GLB53.loadAircraft(id,len).then(m=>{
+    if(!g.parent&&g!==(typeof FL!=='undefined'&&FL.plane))return;
+    const gear=g.userData.gear;
+    g.children.slice().forEach(ch=>{
+      if(ch===gear||ch.isSprite)return;
+      ch.visible=false;
+    });
+    m.name='air53';
+    m.position.y=id==='helicopter'?0.3:id==='drone'?2.5:1.6;
+    g.add(m);
+  }).catch(e=>{g.userData.airGlb53=null;console.warn('v53 air',id,e);});
+}
+if(typeof makePlane27==='function'){
+  const _mp27=makePlane27;
+  makePlane27=function(o){
+    const g=_mp27(o);
+    attachAirGlb(g,pickAirId(o));
+    return g;
+  };
+}
+V.upgradePlanes=function(){
+  try{
+    if(typeof FL!=='undefined'&&FL.plane)attachAirGlb(FL.plane,'a320');
+    if(window.W27&&Array.isArray(W27.traffic))W27.traffic.forEach((t,i)=>{if(t&&t.mesh)attachAirGlb(t.mesh,['a350','b737','b787','a380','evtol'][i%5]);});
+    if(window.W27&&W27.parked)W27.parked.forEach((p,i)=>{if(p&&p.mesh)attachAirGlb(p.mesh,AIR_LIST[i%AIR_LIST.length]);});
+  }catch(e){}
+};
+
+/* ---------------- 2e. Toutes les voitures de rue en vrais modèles GLB (file régulée) ---------------- */
+const STREET_POOL={
+  police:['dodge-charger-police'],
+  fire:['fire_truck'],
+  ambulance:['mercedes-benz-sprinter'],
+  van:['mercedes-benz-sprinter','vw-transporter','vw-kombi'],
+  truck:['ford-f-250','chevrolet-silverado','dodge-ram','tesla-cybertruck','airport_truck'],
+  pickup:['ford-f-250','chevrolet-silverado','dodge-ram','mitsubishi-l200','nissan-frontier','tesla-cybertruck'],
+  suv:['audi-q7','audi-q3','bmw-x6','bmw-x7','bmw-x1','chevrolet-equinox'],
+  jeep:['dodge-ram','bmw-x7','mitsubishi-l200','audi-q7'],
+  sport:['r34','p930','s15','centenario','terzo','carrera4s','alfa-romeo-4c','aston-martin-db11','aston-martin-vantage','chevrolet-corvette','dodge-viper','chevrolet-camaro','dodge-challenger','audi-rs3','audi-tt','bmw-z4'],
+  ferrari:['centenario','terzo','alfa-romeo-4c','dodge-viper','chevrolet-corvette'],
+  lambo:['centenario','terzo','aston-martin-vantage','r34'],
+  porsche:['carrera4s','p930','audi-tt','bmw-z4'],
+  bmw:['bmw-320i','bmw-e34','bmw-serie-1','bmw-serie-7','bmw-x6','bmw-x7','bmw-z4'],
+  benz:['mercedes-benz-sprinter','bmw-serie-7','aston-martin-db11'],
+  honda:['s15','audi-a3','byd-seal','byd-dolphin'],
+  hyundai:['audi-q3','chevrolet-equinox','bmw-x1','byd-dolphin'],
+  toyota:['nissan-frontier','mitsubishi-l200','volvo-v60','audi-q7'],
+  ford:['chevrolet-camaro','dodge-challenger','ford-f-250','chevrolet-corvette'],
+  danfo:['vw-kombi','vw-transporter','mercedes-benz-sprinter'],
+  taxi:['audi-a3','bmw-320i','byd-seal','volvo-v60'],
+  sedan:['bmw-320i','bmw-e34','bmw-serie-7','audi-a3','audi-a5','byd-seal','volvo-v60','audi-a1','bmw-serie-1','byd-dolphin','vw-kombi']
+};
+let streetSeq=0,carQueue=[],carBusy=0;
+function pickStreetId(c){
+  if(!c||isMoto(c))return null;
+  const o=modelOf(c);if(o&&isGlbCar(o.m.id))return o.m.id;
+  const k=String(c.type||'sedan').toLowerCase();
+  const list=STREET_POOL[k]||STREET_POOL.sedan;
+  return list[(streetSeq++)%list.length];
+}
+function pumpCarQueue(){
+  while(carBusy<3&&carQueue.length){
+    const item=carQueue.shift();
+    if(!item||!item.c||!item.c.mesh||item.c.mesh.userData.glb53)continue;
+    const c=item.c,id=item.id,col=c.color!=null?c.color:null;
+    c.mesh.userData.glb53=1;carBusy++;
+    GLB53.make(id,col).then(g=>{
+      c.mesh.children.slice().forEach(ch=>{if(!ch.isSprite)ch.visible=false;});
+      c.mesh.add(g);glbOf.set(c.mesh,g);
+      c.mesh.userData.wheels=g.userData.wheels;c.mesh.userData.steer=[];
+    }).catch(()=>{c.mesh.userData.glb53=0;}).finally(()=>{carBusy--;pumpCarQueue();});
+  }
+}
+function queueStreetCar(c){
+  if(!c||!c.mesh||c.mesh.userData.glb53||isMoto(c)||!window.GLB53)return;
+  const id=pickStreetId(c);if(!id)return;
+  if(!carQueue.some(q=>q.c===c))carQueue.push({c,id});
+  pumpCarQueue();
+}
+if(typeof addCar==='function'){
+  const _ac53=addCar;
+  addCar=function(x,z,h,color,kind,type){
+    const c=_ac53(x,z,h,color,kind,type);
+    try{c.color=color;if(started)queueStreetCar(c);}catch(e){}
+    return c;
+  };
+}
+V.upgradeStreetCars=function(){
+  if(!Array.isArray(cars))return;
+  const px=player.x||0,pz=player.z||0;
+  cars.filter(c=>c&&!isMoto(c)&&!c.mesh.userData.glb53)
+    .sort((a,b)=>Math.hypot(a.x-px,a.z-pz)-Math.hypot(b.x-px,b.z-pz))
+    .forEach(queueStreetCar);
+};
+
+/* ---------------- 2f. Toutes les maisons, villas et bâtiments de la ville en vrais modèles GLB ---------------- */
+V.lots=[];
+const BLD_CITY_POOL=['house','house2','2-houses','villa','villa2','villa-with-pool2','shop','shop2','market','cinema','parking','skyscraper','skyscraper2','hospital','hospital2','policestation','firestation','firestation2','trainstation','trainstation-large'];
+function pickBldId(cx,cz,w,d,h,idx){
+  const rDist=Math.hypot(cx,cz);
+  if(h>28||rDist<105&&w*d>280){
+    if(idx%9===0)return 'cinema';
+    if(idx%11===0)return 'parking';
+    return idx%2?'skyscraper':'skyscraper2';
+  }
+  const D=(typeof distAt==='function')?distAt(cx,cz):null;
+  if(D&&D.id==='hauts'){
+    return ['house','house2','2-houses','villa','villa2','villa-with-pool2'][idx%6];
+  }
+  if(D&&D.id==='port'){
+    return ['shop','shop2','market','parking','firestation','firestation2','trainstation','trainstation-large','policestation','hospital2'][idx%10];
+  }
+  if(h<=16)return ['house','house2','2-houses','villa','villa2','villa-with-pool2','shop2','market'][idx%8];
+  return BLD_CITY_POOL[idx%BLD_CITY_POOL.length];
+}
+/* Interception de lotBuilding avant buildWorld() : on conserve la collision exacte et la taille du lot,
+   et on charge les vrais modèles .glb à la place des blocs procéduraux. */
+const _lb53=typeof lotBuilding==='function'?lotBuilding:null;
+if(_lb53){
+  lotBuilding=function(cx,cz,w,d,h){
+    const bx=Math.round(cx/64)*64,bz=Math.round(cz/64)*64;
+    const dx=cx-bx,dz=cz-bz;
+    const ry=Math.abs(dx)>Math.abs(dz)?(dx>0?Math.PI/2:-Math.PI/2):(dz>0?0:Math.PI);
+    const idx=V.lots.length;
+    V.lots.push({cx,cz,w,d,h,ry,idx,id:pickBldId(cx,cz,w,d,h,idx)});
+    boxes.push({x0:cx-w/2,x1:cx+w/2,z0:cz-d/2,z1:cz+d/2,big:true,glbLot53:1});
+  };
+}
+function placeGlbAt(id,x,z,y,targetH,ry,fitW,fitD,stretchY){
+  if(!window.GLB53||!GLB53.loadBuilding||typeof scene==='undefined')return Promise.resolve(null);
+  /* Hauteur canonique (12) : chaque .glb n'est téléchargé et parsé qu'UNE SEULE fois puis cloné ! */
+  return GLB53.loadBuilding(id,12).then(m=>{
+    if(ry)m.rotation.y=ry;
+    m.updateMatrixWorld(true);
+    const bx=new THREE.Box3().setFromObject(m),sz=bx.getSize(new THREE.Vector3());
+    if(fitW&&fitD&&sz.x>0.1&&sz.z>0.1){
+      const f=Math.min(fitW/sz.x,fitD/sz.z)*0.96;
+      m.scale.multiplyScalar(Math.max(0.3,Math.min(3.5,f)));
+      if(stretchY&&sz.y*m.scale.y>0.1){
+        const curH=sz.y*m.scale.y;
+        const mul=Math.max(0.9,Math.min(1.85,targetH/curH));
+        m.scale.y*=mul;
+      }
+    }else if(targetH&&sz.y>0.1){
+      m.scale.multiplyScalar(targetH/sz.y);
+    }
+    m.updateMatrixWorld(true);
+    const bx2=new THREE.Box3().setFromObject(m);
+    m.position.set(x,(y||0)-bx2.min.y,z);
+    m.userData.isGlbBld53=1;
+    scene.add(m);
+    return m;
+  }).catch(e=>{console.warn('v53 bld',id,e);return null;});
+}
+V.upgradeBuildings=function(){
+  if(V.bldsUpgraded||!window.GLB53||!GLB53.loadBuilding||typeof scene==='undefined')return;
+  V.bldsUpgraded=1;
+  const px=player.x||0,pz=player.z||0;
+  /* 1. Remplacer chaque lot de la ville (trié du plus proche au plus lointain, file de 4 téléchargements) */
+  const q=V.lots.slice().sort((a,b)=>Math.hypot(a.cx-px,a.cz-pz)-Math.hypot(b.cx-px,b.cz-pz));
+  let busy=0;
+  const pump=()=>{
+    while(busy<4&&q.length){
+      const it=q.shift();
+      busy++;
+      const isTower=it.id==='skyscraper'||it.id==='skyscraper2';
+      placeGlbAt(it.id,it.cx,it.cz,0.16,it.h,it.ry,it.w,it.d,isTower).then(m=>{
+        if(!m&&_lb53){try{_lb53(it.cx,it.cz,it.w,it.d,it.h);}catch(e){}}
+      }).finally(()=>{busy--;pump();});
+    }
+  };
+  pump();
+  /* 2. Terminaux d'aéroport réels (airport1, airport2, airport3) le long du tarmac */
+  placeGlbAt('airport1',-465,-92,0.14,20,-Math.PI/2,48,30,false);
+  placeGlbAt('airport2',-465,0,0.14,22,-Math.PI/2,52,32,false);
+  placeGlbAt('airport3',-465,92,0.14,18,-Math.PI/2,46,28,false);
+  /* 3. Gares et train réel en bordure est */
+  placeGlbAt('trainstation-large',340,-10,0.14,15,-Math.PI/2,38,24,false);
+  placeGlbAt('trainstation',340,78,0.14,12,-Math.PI/2,26,18,false);
+  placeGlbAt('train',362,10,0.14,4.8,0,null,null,false);
+  placeGlbAt('train',362,48,0.14,4.8,0,null,null,false);
+  /* 4. Parc, piscine, villa avec piscine (Hauts-Jardins) */
+  placeGlbAt('park',-48,-335,0.05,8,0,34,34,false);
+  placeGlbAt('swimpool',-10,-335,0.05,2.2,0,22,16,false);
+  placeGlbAt('villa-with-pool2',30,-335,0.05,11,0,28,24,false);
+  /* 5. Lampadaires 3D le long de l'avenue centrale */
+  [[-22,-22],[22,-22],[-22,22],[22,22],[-22,-86],[22,-86],[-22,86],[22,86]].forEach(([x,z])=>{
+    placeGlbAt('road-lamps',x,z,0.16,6.2,0,null,null,false);
+  });
+  /* 6. Arbres 3D réalistes + vélo carbone autour de la maison de départ */
+  const hSpot=Array.isArray(spots)&&spots.find(s=>s.id==='home');
+  if(hSpot){
+    [['tree1',-8,6,6.5],['tree2',8,6,7],['tree3',-7,-8,6],['tree1',9,-6,6.2]].forEach(([id,ox,oz,ht])=>{
+      placeGlbAt(id,hSpot.x+ox,hSpot.z+oz,0.16,ht,0,null,null,false);
+    });
+    if(GLB53.loadProp)GLB53.loadProp('bike',1.05).then(m=>{m.position.set(hSpot.x-4.2,0.16,hSpot.z+4.2);m.rotation.y=0.6;scene.add(m);}).catch(()=>{});
+  }
+  /* 7. Éoliennes et château d'eau en périphérie */
+  placeGlbAt('windpark',185,-215,0,26,0,null,null,false);
+  placeGlbAt('windpark',225,-225,0,26,0.6,null,null,false);
+  placeGlbAt('watertower',-195,-185,0,18,0,null,null,false);
+};
+
+/* ---------------- 2g. Mobilier et objets 3D réels (F7 : chaises, cafetière, enceinte, tasse) ---------------- */
+if(window.F7||typeof F7!=='undefined'){
+  const F=(typeof F7!=='undefined')?F7:window.F7;
+  if(F.chair&&!F.chair._glb53){
+    const _ch=F.chair.bind(F);
+    const fn=function(c,wc){
+      const g=_ch(c,wc);
+      if(window.GLB53&&GLB53.loadProp){
+        GLB53.loadProp('chair',0.88).then(m=>{g.children.slice().forEach(ch=>{ch.visible=false;});g.add(m);}).catch(()=>{});
+      }
+      return g;
+    };
+    fn._glb53=1;F.chair=fn;
+  }
+  if(F.coffeeTable&&!F.coffeeTable._glb53){
+    const _ct=F.coffeeTable.bind(F);
+    const fn=function(){
+      const g=_ct();
+      if(window.GLB53&&GLB53.loadProp){
+        GLB53.loadProp('mug',0.14).then(m=>{m.position.set(0.28,0.44,-0.04);g.add(m);}).catch(()=>{});
+      }
+      return g;
+    };
+    fn._glb53=1;F.coffeeTable=fn;
+  }
+  if(F.counter&&!F.counter._glb53){
+    const _cn=F.counter.bind(F);
+    const fn=function(len,top){
+      const g=_cn(len,top);
+      if(window.GLB53&&GLB53.loadProp&&len>=1.8){
+        GLB53.loadProp('coffeemat',0.42).then(m=>{m.position.set(-len*0.28,0.92,0);g.add(m);}).catch(()=>{});
+      }
+      return g;
+    };
+    fn._glb53=1;F.counter=fn;
+  }
+  if(F.tvUnit&&!F.tvUnit._glb53){
+    const _tu=F.tvUnit.bind(F);
+    const fn=function(w){
+      const g=_tu(w);
+      if(window.GLB53&&GLB53.loadProp){
+        GLB53.loadProp('boombox',0.24).then(m=>{m.position.set((w||2)*0.3,0.48,0);g.add(m);}).catch(()=>{});
+      }
+      return g;
+    };
+    fn._glb53=1;F.tvUnit=fn;
+  }
+}
 
 /* ---------------- 3. boucle : pilote assis, verrouillage, aide ---------------- */
 let tipT=0,tipEl=null;
@@ -87,7 +463,8 @@ function tip(){
   tipEl.textContent=t;tipEl.style.display=t&&!panelOpen&&!chatOpen?'':'none';
 }
 const _up=updatePlayer;updatePlayer=function(dt){
-  if(started&&!V.marked){V.marked=1;cars.forEach(c=>{if(c.kind==='parked'&&!c.owned&&!c.am&&!c.company&&!c.ride26)c.lock53=true;});V.fillN=0;V.t0=performance.now();}
+  if(started&&!V.marked){V.marked=1;cars.forEach(c=>{if(c.kind==='parked'&&!c.owned&&!c.am&&!c.company&&!c.ride26)c.lock53=true;});V.fillN=0;V.t0=performance.now();
+    try{V.upgradePlanes();V.upgradeStreetCars();V.upgradeBuildings();}catch(e){console.warn('v53 upgrade',e);}}
   if(V.marked&&!V.filled&&(++V.fillN>20||performance.now()-V.t0>2000))fill();
   _up(dt);
   const c=player.car;

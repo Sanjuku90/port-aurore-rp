@@ -47,7 +47,7 @@ const loadEl=el('div');loadEl.id='load27';loadEl.hidden=true;$('#app').appendChi
   const panel=el('div','cc-panel');const back=f.querySelector('.menu-back');
   const head=el('div','cc-head','<div class="cc-kick">Création de personnage</div><h2>Qui seras-tu&nbsp;?</h2>');
   const tabs=el('nav','cc-tabs'),panes=el('div','cc-panes');
-  const T=[['Identité',['.names','#look-k']],['Visage',['#look-h','#look-y','#look-bd','#look-g']],['Tenue',['#look-t','#look-s','#look-b','#look-p']],['Accessoires',['#look-bag','#look-n','#look-e','#look-w']]];
+  const T=[['Identité',['#look-model3d','.names','#look-k']],['Visage',['#look-h','#look-y','#look-bd','#look-g']],['Tenue',['#look-t','#look-s','#look-b','#look-p']],['Accessoires',['#look-bag','#look-n','#look-e','#look-w']]];
   T.forEach(([n,sel],i)=>{const b=el('button','cc-tab'+(i?'':' on'),n);b.type='button';const p=el('div','cc-pane'+(i?'':' on'));sel.forEach(s=>{const x=f.querySelector(s);if(x)p.appendChild(x);});
     b.onclick=()=>{tabs.querySelectorAll('.cc-tab').forEach(t=>t.classList.toggle('on',t===b));panes.querySelectorAll('.cc-pane').forEach(t=>t.classList.toggle('on',t===p));tick();};tabs.appendChild(b);panes.appendChild(p);});
   const foot=el('div','cc-foot');const rnd=el('button','cc-rnd','🎲 Aléatoire');rnd.type='button';rnd.onclick=()=>{f.querySelectorAll('.look').forEach(r=>{const bs=[...r.querySelectorAll('button')];if(bs.length)pick(bs).click();});okS();};
